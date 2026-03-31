@@ -1,0 +1,804 @@
+/*
+  This file contains the shared styling for the entire app.
+  It defines the layout, branding, form styling, dashboard cards, help page,
+  and responsive behaviour in one place for easier maintenance.
+*/
+/* Reset default spacing and make element sizing predictable across the app. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Set the main page font, default text colour, and shared page background. */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f7fb;
+  color: #1f2937;
+}
+
+/*
+  Create breathing room below the fixed navbar so page content
+  never hides underneath it.
+*/
+.app-main {
+  padding-top: 100px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 40px;
+}
+
+/* <=== Shared Animations ===> */
+
+/*
+  Fade the login card into view with a slight upward movement.
+  This makes the page feel more polished without changing the layout.
+*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* <=== Navbar ===> */
+
+/* Give the fixed navbar the app's main blue brand colour. */
+.app-navbar {
+  background-color: #1d4ed8;
+  min-height: 72px;
+}
+
+/* Keep the navbar content vertically aligned and visually balanced. */
+.app-navbar-container {
+  align-items: center;
+}
+
+/*
+  Hold the logo and title together as one clickable brand block
+  on the left side of the navbar.
+*/
+.app-brand {
+  color: white !important;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 12px;
+}
+
+/*
+  Display the smaller optimised logo clearly in the navbar
+  without letting it overpower the title text.
+*/
+.app-brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+/* Style the app name so it reads clearly beside the logo. */
+.app-brand-text {
+  color: white;
+  font-size: 1.6rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/*
+  Remove Bootstrap's default border and focus glow from the
+  mobile navbar toggle so it matches the cleaner app styling.
+*/
+.app-navbar-toggle,
+.app-navbar-toggle:focus {
+  border: none;
+  box-shadow: none;
+}
+
+/*
+  Hold the right-side links and action button together and allow
+  them to wrap neatly if space becomes tight.
+*/
+.app-navbar-links-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Style the standard navigation links shown in the navbar. */
+.app-navbar-link {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+/*
+  Add a subtle hover state so links feel interactive and easier
+  to scan while moving the pointer across the navbar.
+*/
+.app-navbar-link:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+/*
+  Highlight the current page so users can quickly tell
+  which section of the app they are on.
+*/
+.app-navbar-link-active {
+  color: #1d4ed8;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+/* Keep the active link readable and stable even when hovered. */
+.app-navbar-link-active:hover {
+  color: #1d4ed8;
+  background-color: white;
+}
+
+/*
+  Make the logout button stand out as a separate action
+  rather than just another navigation link.
+*/
+.app-logout-btn {
+  background-color: #dc2626;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Darken the logout button on hover for clear interaction feedback. */
+.app-logout-btn:hover {
+  background-color: #b91c1c;
+  color: white;
+}
+
+/* Add a small press effect when the logout button is clicked. */
+.app-logout-btn:active {
+  transform: scale(0.96);
+}
+
+/* <=== General Cards ===> */
+
+/*
+  Share the same rounded white card style across forms and
+  general content sections so the app feels visually consistent.
+*/
+.app-form-card,
+.app-section-card {
+  border-radius: 16px;
+  background-color: white;
+  margin-bottom: 24px;
+}
+
+/* Style the main page headings used across the app. */
+.app-page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #122b4f;
+  margin-bottom: 0.4rem;
+}
+
+/* Style the supporting text shown below page headings. */
+.app-page-subtitle {
+  color: #5b677a;
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+}
+
+/*
+  Style the smaller section headings used inside larger forms
+  such as the register page.
+*/
+.app-form-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #122b4f;
+  margin-bottom: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/*
+  Add vertical separation between logical groups of fields
+  so long forms are easier to read and complete.
+*/
+.app-form-section {
+  margin-bottom: 2rem;
+}
+
+/* Style section titles such as the heading above the events list. */
+.app-section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #122b4f;
+}
+
+/* <=== Buttons ===> */
+
+/* Style the main blue action buttons used throughout the app. */
+.app-primary-btn {
+  background-color: #2f63e0 !important;
+  border-color: #2f63e0 !important;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  transition: background-color 0.2s ease, transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+/*
+  Lift the primary button slightly on hover so the main actions
+  feel responsive and visually important.
+*/
+.app-primary-btn:hover:not(:disabled) {
+  background-color: #1f56da !important;
+  border-color: #1f56da !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(47, 99, 224, 0.2);
+}
+
+/* Add a slight press effect when the primary button is clicked. */
+.app-primary-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/*
+  Keep disabled buttons visibly inactive while still matching
+  the app's colour palette.
+*/
+.app-primary-btn:disabled {
+  background-color: #9db7f5 !important;
+  border-color: #9db7f5 !important;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/*
+  Share a compact button style for smaller actions that appear
+  inside event cards.
+*/
+.app-card-btn {
+  min-width: 86px;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  transition: transform 0.1s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* Add a small hover lift so card buttons feel clickable. */
+.app-card-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Style the edit button with a softer blue treatment. */
+.app-card-btn-edit {
+  color: #1e3a8a;
+  background-color: #e0e7ff;
+  border: 1px solid #c7d2fe;
+}
+
+/* Slightly deepen the edit button background on hover. */
+.app-card-btn-edit:hover {
+  color: #1e3a8a;
+  background-color: #d7e0ff;
+}
+
+/* Style the delete button with a soft red warning colour. */
+.app-card-btn-delete {
+  color: #991b1b;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+/* Slightly deepen the delete button background on hover. */
+.app-card-btn-delete:hover {
+  color: #991b1b;
+  background-color: #ffd9d9;
+}
+
+/*
+  Style secondary actions like Cancel so they remain visible
+  but do not compete with the main blue action button.
+*/
+.app-secondary-action-btn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Add a soft hover state to the secondary button. */
+.app-secondary-action-btn:hover {
+  background-color: #f8fafc;
+  color: #334155;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* <=== Forms ===> */
+
+/* Style labels so each input field has a clear heading above it. */
+.app-form-label {
+  font-weight: 600;
+  color: #243b53;
+  margin-bottom: 0.45rem;
+}
+
+/*
+  Style the smaller helper text shown below inputs so users
+  understand what each field expects.
+*/
+.app-field-hint {
+  display: block;
+  color: #6b7280;
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/*
+  Remove the right border from the password input so it blends
+  cleanly into the adjacent show/hide toggle button.
+*/
+.app-password-input-group .form-control {
+  border-right: none;
+}
+
+/*
+  Style the password visibility toggle so it feels like a natural
+  part of the input control.
+*/
+.app-password-toggle-btn {
+  min-width: 68px;
+  border-color: #ced4da;
+  background-color: #ffffff;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Set a clear, compact size for the password eye icon. */
+.app-eye-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Style the error and success alert boxes shown on forms. */
+.app-form-alert {
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/*
+  Stack the registration password rules vertically so the user
+  can quickly scan which requirements are met.
+*/
+.app-password-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 2rem;
+}
+
+/* Style each password rule as a small horizontal row. */
+.app-password-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+}
+
+/* Style the dot shown before each password rule. */
+.app-password-rule-dot {
+  font-size: 0.8rem;
+}
+
+/* Use green to show when a password rule has been satisfied. */
+.app-password-rule-valid {
+  color: #059669;
+}
+
+/* Use muted grey when a password rule is not yet met. */
+.app-password-rule-invalid {
+  color: #94a3b8;
+}
+
+/*
+  Lay out form action buttons side by side so the main and
+  secondary actions are grouped neatly together.
+*/
+.app-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Allow both form action buttons to share the available width evenly. */
+.app-form-action-btn {
+  flex: 1;
+}
+
+/* Style the text shown below login and register forms. */
+.app-switch-text {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* Style inline links such as Register here or Login here. */
+.app-text-link {
+  color: #2f63e0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Underline text links on hover so they feel clearly interactive. */
+.app-text-link:hover {
+  text-decoration: underline;
+}
+
+/* Style success text shown after actions like registration. */
+.app-success-message {
+  margin-top: 1rem;
+  color: #047857;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* <=== Login Page ===> */
+
+/*
+  Give the login card a centred modal-like presence and apply
+  the fade-in animation when the page loads.
+*/
+.app-login-modal-card {
+  overflow: hidden;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.4s ease;
+}
+
+/*
+  Create the branded left side of the login card using the app's
+  blue palette with a subtle gradient for extra depth.
+*/
+.app-login-brand-panel {
+  min-height: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+/*
+  Constrain and centre the left-panel content so the logo,
+  heading, and text remain balanced within the blue area.
+*/
+.app-login-brand-content {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+/*
+  Display the larger main logo clearly in the left login panel
+  so the branding feels strong and deliberate.
+*/
+.app-login-panel-logo {
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 24px auto;
+  object-fit: contain;
+}
+
+/* Style the Welcome heading shown below the login panel logo. */
+.app-login-panel-title {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Style the descriptive text shown below the Welcome heading. */
+.app-login-panel-text {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/*
+  Vertically centre the form content so the right side of the
+  login card lines up nicely with the left branding panel.
+*/
+.app-login-form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 520px;
+}
+
+/* <=== Dashboard ===> */
+
+/*
+  Place the dashboard title and Add Event button on one row
+  while still allowing wrapping on smaller widths.
+*/
+.app-events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* Style the simple empty message text where needed. */
+.app-empty-message {
+  color: #6b7280;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/*
+  Style the empty-state container so the dashboard still feels
+  intentional even when the user has no events yet.
+*/
+.app-empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  background-color: #f8fbff;
+  padding: 36px 24px;
+  text-align: center;
+}
+
+/* Style the emoji/icon shown at the top of the empty state. */
+.app-empty-state-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+/* Style the empty-state heading. */
+.app-empty-state-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #122b4f;
+  margin-bottom: 0.5rem;
+}
+
+/* Style the supporting text shown inside the empty state. */
+.app-empty-state-text {
+  color: #64748b;
+  max-width: 420px;
+  margin: 0 auto 1.25rem auto;
+  line-height: 1.6;
+}
+
+/*
+  Style each event card with a soft blue border and light background
+  so events feel distinct but still match the app theme.
+*/
+.app-event-card {
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background-color: #f8fbff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Lift each event card slightly on hover for a more polished feel. */
+.app-event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Style the event title so it stands out as the main card heading. */
+.app-event-title {
+  color: #1d4ed8;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+/*
+  Lay out the event date and time in a compact flexible row
+  so the metadata remains easy to scan.
+*/
+.app-event-meta {
+  color: #334155;
+  font-size: 0.98rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Style the location line beneath the event date and time. */
+.app-event-location {
+  color: #475569;
+  font-size: 0.97rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Add a light divider between metadata and description content. */
+.app-event-divider {
+  height: 1px;
+  background-color: #e2e8f0;
+  margin-bottom: 0.9rem;
+}
+
+/* Style the event description text with softer emphasis than the title. */
+.app-event-description {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Keep the small decorative icons aligned with surrounding text. */
+.app-event-icon {
+  font-size: 0.95rem;
+}
+
+/* Style the small dot used between date and time values. */
+.app-event-separator {
+  color: #94a3b8;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+/*
+  Keep the event card action buttons grouped together at the bottom
+  and allow them to wrap cleanly if space is limited.
+*/
+.app-event-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* <=== Help Page ===> */
+
+/*
+  Make the help accordion headers bolder and more obviously tied
+  to the app's primary blue theme.
+*/
+.app-help-accordion .accordion-button {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+/* Style the help accordion body text for comfortable reading. */
+.app-help-accordion .accordion-body {
+  color: #243b53;
+  line-height: 1.7;
+}
+
+/* <=== Responsive Rules ===> */
+
+/*
+  Reduce the top spacing on the password rules and slightly shrink
+  the login panel logo on medium-sized screens.
+*/
+@media (max-width: 992px) {
+  .app-password-rules {
+    padding-top: 0.5rem;
+  }
+
+  .app-login-panel-logo {
+    width: 120px;
+  }
+}
+
+/*
+  Adjust spacing, navbar layout, form buttons, and the login card
+  stacking behaviour for smaller screens.
+*/
+@media (max-width: 768px) {
+  /* Add extra top space because the navbar layout becomes taller on mobile. */
+  .app-main {
+    padding-top: 120px;
+  }
+
+  /* Slightly reduce page heading size so text fits more comfortably. */
+  .app-page-title {
+    font-size: 1.8rem;
+  }
+
+  /* Slightly reduce section heading size for smaller screens. */
+  .app-section-title {
+    font-size: 1.5rem;
+  }
+
+  /* Let navbar content align more naturally once items start stacking. */
+  .app-navbar .container {
+    align-items: flex-start;
+  }
+
+  /*
+    Stack the navbar links vertically on smaller screens
+    so the collapsed menu remains easy to tap.
+  */
+  .app-navbar-links-wrapper {
+    margin-top: 12px;
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Let the dashboard header items stack more cleanly on mobile. */
+  .app-events-header {
+    align-items: stretch;
+  }
+
+  /* Slightly reduce the minimum width of card buttons to save space. */
+  .app-card-btn {
+    min-width: 74px;
+  }
+
+  /* Stack form action buttons vertically on smaller screens. */
+  .app-form-actions {
+    flex-direction: column;
+  }
+
+  /* Slightly reduce the navbar logo size for smaller devices. */
+  .app-brand-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Slightly reduce the app name size in the navbar on mobile. */
+  .app-brand-text {
+    font-size: 1.2rem;
+  }
+
+  /*
+    Stack the login card panels vertically on smaller screens
+    so the content remains readable and well spaced.
+  */
+  .app-login-brand-panel {
+    min-height: auto;
+    padding: 40px 24px;
+  }
+
+  /* Let the login form panel height shrink naturally once stacked. */
+  .app-login-form-panel {
+    min-height: auto;
+  }
+}
